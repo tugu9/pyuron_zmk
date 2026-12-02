@@ -81,13 +81,23 @@
 #define KEYS_R RT0 RT1 RT2 RT3 RT4 RM0 RM1 RM2 RM3 RM4 RB0 RB1 RB2 RB3 RB4 RB5 // right hand
 #define THUMBS LH3 LH2 LH1 LH0 RH0 RH1 RH2 RH3                                 // thumbs
 
-/* Timeless homerow mods */
+/* Homerow mods, ported from the kanata config (dotfiles/.config/kanata/thinkpad.kbd)
+ *
+ * kanata: (tap-hold-release-keys 200 200 (multi x @tap) mod $same-hand-keys)
+ *   - "release" (permissive hold)  -> flavor = "balanced"
+ *   - 200ms tap-repeat / hold time -> quick-tap-ms / tapping-term-ms = 200
+ *   - same-hand key => tap          -> hold-trigger-key-positions
+ *   - @tap "nomods" typing layer    -> require-prior-idle-ms
+ * Unlike kanata, hold-trigger-on-release defers the same-hand check until the
+ * other key is released, so same-hand mod combos (e.g. D+F = Ctrl+Shift) still
+ * work and kanata's one-shot mod chords aren't needed.
+ */
 
 /* Left-hand HRMs. */
 ZMK_HOLD_TAP(hml,
     flavor = "balanced";
-    tapping-term-ms = <280>;
-    quick-tap-ms = <175>;
+    tapping-term-ms = <200>;
+    quick-tap-ms = <200>;
     require-prior-idle-ms = <100>;
     bindings = <&kp>, <&kp>;
     hold-trigger-key-positions = <KEYS_R THUMBS>;
@@ -97,8 +107,8 @@ ZMK_HOLD_TAP(hml,
 /* Right-hand HRMs. */
 ZMK_HOLD_TAP(hmr,
     flavor = "balanced";
-    tapping-term-ms = <280>;
-    quick-tap-ms = <175>;
+    tapping-term-ms = <200>;
+    quick-tap-ms = <200>;
     require-prior-idle-ms = <100>;
     bindings = <&kp>, <&kp>;
     hold-trigger-key-positions = <KEYS_L THUMBS>;
@@ -107,7 +117,7 @@ ZMK_HOLD_TAP(hmr,
 
 /* Custom behaviors */
 
-// combos
+// combos (COMBO_TERM defaults to 30ms, same as the kanata chords)
 ZMK_COMBO(word_del,  &kp LC(BSPC),  RT2 RT3, DEF)
 ZMK_COMBO(caps_wrd,  &caps_word  ,  LT2 RT2, DEF)
 ZMK_COMBO(esc_we  ,  &kp ESC     ,  LT3 LT2, DEF)
@@ -119,7 +129,7 @@ ZMK_LAYER(default_layer,
 //╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮                                    ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮
     &kp Q         &kp W         &kp E         &kp R         &kp T                                              &kp Y         &kp U         &kp I         &kp O         &kp P
 //├─────────────┼─────────────┼─────────────┼─────────────┼─────────────╮                                    ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-    &hml LGUI A   &hml LALT S   &hml LCTRL D  &hml LSHFT F  &lt SYM G                                          &lt SYM H     &hmr RSHFT J  &hmr RCTRL K  &hmr RALT L   &hmr RGUI SQT
+    &hml LGUI A   &hml LALT S   &hml LCTRL D  &hml LSHFT F  &lt SYM G                                          &lt SYM H     &hmr RSHFT J  &hmr LCTRL K  &hmr LALT L   &hmr RGUI SQT
 //├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────╮        ╭─────────────┬─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
     &kp Z         &kp X         &kp C         &lt PTR V     &kp B         ___                    ___           &kp N         &kp M         &kp COMMA     &kp DOT       &kp SLASH
 //╰─────────────┼─────────────┴─────────────┴─────────────┼─────────────┼─────────────┤        ├─────────────┼─────────────┼─────────────┴─────────────┴─────────────┼─────────────┤
