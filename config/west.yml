@@ -1,29 +1,56 @@
 manifest:
   remotes:
-    - name: zmkfirmware 
+    - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
     - name: MeowCatpawkittie
       url-base: https://github.com/MeowCatpawkittie
     - name: caksoylar
-      url-base: https://github.com/caksoylar  
+      url-base: https://github.com/caksoylar
     - name: sekigon-gonnoc
       url-base: https://github.com/sekigon-gonnoc
     - name: urob
       url-base: https://github.com/urob
+  # All revisions are pinned to the commits that were on each branch for the
+  # last known-good build (2b1d660, 2025-12-25). Bump deliberately, together.
   projects:
     - name: zmk
       remote: zmkfirmware
-      revision: main
+      revision: a9e0befcb61c4f3b88b1264eab73ede9200f20d3   # main @ 2025-12-25
       import: app/west.yml
+    # Overrides zmk's zephyr entry, which tracks the moving
+    # v4.1.0+zmk-fixes branch. The import block is copied from zmk's app/west.yml.
+    - name: zephyr
+      remote: zmkfirmware
+      revision: 75c39cc7d8df64a6a29db5b7ca791bfbdfb016cf   # v4.1.0+zmk-fixes @ 2025-12-16
+      clone-depth: 1
+      import:
+        name-blocklist:
+          - ci-tools
+          - hal_altera
+          - hal_cypress
+          - hal_infineon
+          - hal_microchip
+          - hal_nxp
+          - hal_openisa
+          - hal_xtensa
+          - hal_st
+          - hal_ti
+          - loramac-node
+          - mcuboot
+          - mcumgr
+          - net-tools
+          - openthread
+          - edtt
+          - trusted-firmware-m
     - name: zmk-helpers
       remote: urob
-      revision: main
+      revision: 68e63aad6fb39c01c1d8b945156d6dd69fa480ef   # main @ 2025-10-27
 
     - name: zmk-driver-paw3222
       remote: sekigon-gonnoc
-      revision: main
+      revision: 7c5099d6db92cc55a175cc640d59825637568371   # main @ 2025-12-11
     - name: zmk-rgbled-widget
       remote: caksoylar
-      revision: main
+      revision: a3510c9de46de8b42c803286f4978466c6ea3916   # main @ 2025-12-10
   self:
     path: config
